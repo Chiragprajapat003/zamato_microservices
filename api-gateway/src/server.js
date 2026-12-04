@@ -45,6 +45,14 @@ app.use(
   })
 );
 
+app.use(
+  "/api/riders",
+  createProxyMiddleware({
+    target: process.env.RIDER_SERVICE_URL,
+    changeOrigin: true
+  })
+);
+
 const PORT = process.env.PORT || 4000;
 
 app.listen(PORT, () => {
