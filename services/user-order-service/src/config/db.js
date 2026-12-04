@@ -18,7 +18,7 @@ const connectDB = async () => {
   } catch (error) {
     console.error(
       "PostgreSQL connection failed:",
-      error.message
+      error
     );
 
     process.exit(1);
