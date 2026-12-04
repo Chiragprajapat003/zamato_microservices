@@ -31,9 +31,9 @@ async function assignRider(req, res) {
       Delivery.findOne({ orderId: req.params.orderId }),
       Rider.findById(riderId)
     ]);
-
+      console.log([delivery, rider])
     if (!delivery) {
-      return res.status(404).json({ message: "Delivery not found" });
+      return res.status(404).json({ message: "Delivery not found"});
     }
 
     if (!rider) {

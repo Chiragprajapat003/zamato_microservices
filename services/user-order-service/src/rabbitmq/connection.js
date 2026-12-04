@@ -12,7 +12,7 @@ const connectRabbitMQ = async () => {
       );
 
     channel =
-      await connection.createChannel();
+      await connection.createConfirmChannel();
 
     await channel.assertQueue(
       QUEUE,

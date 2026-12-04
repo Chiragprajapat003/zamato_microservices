@@ -1,9 +1,11 @@
 const {
   getChannel,
-  QUEUE
+  QUEUE: ORDER_QUEUE
 } = require("./connection");
 
-const publishOrderEvent = (event) => {
+const RIDER_QUEUE = "rider_order_events";
+
+const publishOrderEvent = async (event) => {
   const channel = getChannel();
 
   if (!channel) {
@@ -12,15 +14,22 @@ const publishOrderEvent = (event) => {
     );
   }
 
-  channel.sendToQueue(
-    QUEUE,
-    Buffer.from(
-      JSON.stringify(event)
-    ),
-    {
-      persistent: true
+  const queues = [ORDER_QUEUE, RIDER_QUEUE];
+  const message = Buffer.from(JSON.stringify(event));
+
+  try {
+    await Promise.all(
+      queues.map((queue) => channel.assertQueue(queue, { durable: true }))
+    );
+
+    for (const queue of queues) {
+      channel.sendToQueue(queue, message, { persistent: true });
     }
-  );
+
+    await channel.waitForConfirms();
+  } catch (error) {
+    throw new Error(`Failed to publish ${event.type} event: ${error.message}`);
+  }
 
   console.log(
     "RabbitMQ event published:",

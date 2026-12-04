@@ -62,7 +62,7 @@ const createOrder = async (
     const order =
       result.rows[0];
 
-    publishOrderEvent({
+    await publishOrderEvent({
       type: "order.created",
 
       orderId:
@@ -267,7 +267,7 @@ const cancelOrder =
       const updatedOrder =
         result.rows[0];
 
-      publishOrderEvent({
+      await publishOrderEvent({
         type:
           "order.cancelled",
 
